@@ -1,6 +1,7 @@
-ATMS 596 Semester 2: Comparative Derecho Analysis
+# ATMS 596 Semester 2: Comparative Derecho Analysis
+
 This repository contains notebooks and supporting datasets for a comparative analysis of four long-lived severe convective wind events affecting the Iowa-Illinois region. The project examines how wind speed, root-zone soil moisture, vegetation-damage reporting, and county population relate to the number and character of storm reports.
-Case Studies
+# Case Studies
 June 29, 2012
 August 10, 2020
 June 29, 2023
