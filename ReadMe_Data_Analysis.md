@@ -1,100 +1,167 @@
-# ATMS 596 Semester 2 Data Analysis
+# Data_Analysis
 
-This repository contains the exported data-analysis workflow for a master's capstone project examining severe convective wind reports, vegetation-related damage, wind speed, soil moisture, and county population across four case-study events.
+## Overview
+This project analyzes severe convective wind events across multiple Midwest derecho and severe wind cases by integrating storm reports, airport wind observations, soil moisture data, and demographic information. The workflow evaluates how environmental conditions, particularly antecedent soil moisture, may influence treefall occurrence and vegetation-related damage.
 
-The main file, `Data_Analysis.html`, is a static HTML export of a Jupyter notebook. It preserves the notebook's code, statistical output, tables, and figures for viewing in a web browser.
+The analysis combines statistical methods, geospatial visualizations, and event-based comparisons to investigate relationships among wind speed, damage reports, soil moisture conditions, and population influences on storm reporting.
 
-## Project focus
+## Objectives
+- Analyze severe convective wind events across multiple case studies.
+- Compare treefall and non-treefall wind reports.
+- Evaluate antecedent soil moisture conditions prior to each event.
+- Examine relationships between wind speed and vegetation damage.
+- Assess county-level reporting patterns.
+- Investigate population influences on severe weather report frequency.
+- Compare impacts among multiple derecho and severe convective wind events.
+- Evaluate statistical relationships between environmental factors and reported damage.
 
-The analysis evaluates how reported wind damage varies across events and whether report frequency is associated with:
+## Workflow
+### 1. Data Preparation
 
-- Reported wind speed
-- Root-zone soil moisture
-- Vegetation or treefall classification
-- County population
-- Differences among the four case-study events
+Multiple datasets are processed and standardized for analysis.
 
-A central part of the workflow examines whether more populated counties generate more severe-weather reports after accounting for wind speed.
+**Components:**
+- SPC severe weather reports
+- Airport wind observations
+- NLDAS root-zone soil moisture data
+- County population data
+- Damage classification datasets
+- 
+### 2. Wind Report Analysis
+Observed and reported wind speeds are examined across events.
 
-## Analyses included
+**Components:**
 
-The HTML notebook includes:
+- Wind speed distributions
+- Mean wind calculations
+- Maximum wind identification
+- Inter-event comparisons
 
-- Event-level summaries of report counts, wind speeds, and vegetation-damage percentages
-- ANOVA and Kruskal-Wallis comparisons of wind-speed distributions
-- County-level report summaries
-- Ordinary least squares regression
-- Poisson regression
+### 3. Soil Moisture Analysis
+Root-zone soil moisture conditions are evaluated prior to and during each event.
+
+**Components:**
+
+- Soil moisture extraction
+- Event-specific analyses
+- Distribution comparisons
+- Spatial visualization
+
+### 4. Damage Classification
+Storm reports are categorized using report descriptions.
+
+**Categories:**
+
+- Vegetation-related damage
+- Structural damage
+- Utility-related damage
+- Other severe weather impacts
+
+### 5. Treefall Analysis
+Treefall and non-treefall reports are compared using environmental and meteorological variables.
+
+**Components:**
+
+- Wind speed comparisons
+- Soil moisture comparisons
+- Frequency distributions
+- Event-specific analyses
+
+### 6. Statistical Analysis
+Statistical techniques are used to evaluate relationships among variables.
+
+**Components:**
+
+- Linear regression
 - Negative binomial regression
-- Population and wind-speed effect plots
-- Point-biserial correlation
-- Two-sample *t* tests
-- Random forest feature importance
-- Treefall versus non-treefall wind-speed distributions
-- Treefall versus non-treefall soil-moisture distributions
-- Event-specific and multi-event visualizations
+- Correlation analysis
+- Distribution testing
 
-## Repository contents
+### 7. Inter-Event Comparison
+Event characteristics are compared across all case studies.
 
-- `Data_Analysis.html` — Viewable export of the completed Jupyter notebook, including code, outputs, and figures
-- `README.md` — Project overview and instructions
+**Components:**
+- Report counts
+- Wind speed statistics
+- Vegetation damage frequencies
+- Soil moisture characteristics
 
-The analysis references CSV files with names such as:
+### 8. Visualization
+Figures and graphics are generated to support interpretation of results.
 
-- `df_mli_0629.csv`
-- `df_mli_0623.csv`
-- `df_mli_0811.csv`
-- `df_domain_0629.csv`
-- `df_domain_0810.csv`
-- `df_domain_0623.csv`
-- `df_domain_0811.csv`
-- `County_Population.csv`
-- `co-est2012-alldata.csv`
+**Outputs:**
+- Distribution plots
+- Regression figures
+- Soil moisture maps
+- Damage classification graphics
+- Event comparison figures
 
-These source files are required only if the original notebook code will be rerun. They are not required to view the exported HTML file.
+## Case Studies
+**The analysis includes the following severe convective wind events:**
 
-## How to view the analysis
+- 29 June 2012 Derecho
+- 10 August 2020 Derecho
+- 29 June 2023 Severe Convective Wind Event
+- 11 August 2026 Severe Convective Wind Event29 June 2012 Derecho
 
-1. Download or clone this repository.
-2. Open `Data_Analysis.html` in a web browser.
-3. Scroll through the file to review the code, output, statistical results, and figures.
+## Data Sources
+**The project utilizes:**
 
-GitHub may display the HTML file as source code instead of rendering the notebook. For the full formatted view, download the file and open it locally in a browser.
+- SPC Storm Reports
+- ISD-Lite Airport Observations
+- ASOS/METAR Observations
+- NLDAS Noah Root-Zone Soil Moisture Data
+- U.S. Census County Population Estimates
+- Specific dataset locations and preprocessing steps are documented within the analysis workflow.
 
-## Reproducing the workflow
+## Required Python Packages
+**Typical dependencies include:**
 
-`Data_Analysis.html` is an exported, read-only version of the analysis. To rerun or modify the workflow, use the original `.ipynb` notebook and place the required CSV files in the notebook's working directory.
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scipy
+- statsmodels
+- geopandas
+- cartopy
+- xarray
+- netCDF4
+- shapely
+  
+*Additional packages may be required depending on the local environment.*
 
-The workflow uses the following Python libraries:
+## Inputs
+**Input datasets may include:**
 
-```text
-pandas
-numpy
-matplotlib
-seaborn
-scipy
-statsmodels
-scikit-learn
-```
+- SPC severe wind reports
+- SPC tornado reports
+- SPC hail reports
+- Airport wind observations
+- Root-zone soil moisture data
+- County population datasets
+- Geographic boundary files
 
-A typical environment can be prepared with:
+## Outputs
+**The analysis generates:**
 
-```bash
-pip install pandas numpy matplotlib seaborn scipy statsmodels scikit-learn jupyter
-```
+- Wind speed distribution figures
+- Treefall vs. non-treefall comparisons
+- Soil moisture analyses
+- Regression results
+- Event comparison graphics
+- Statistical summary tables
+- Publication-ready figures
 
-## Notes
+## Research Application
+This project supports a master's capstone investigation of how antecedent soil moisture conditions and severe convective winds influence treefall occurrence and vegetation-related damage across multiple Midwest severe weather events.
 
-- The HTML file contains saved outputs from the notebook at the time it was exported.
-- File paths and dataframe names must remain consistent when rerunning the original notebook.
-- Statistical results should be interpreted in the context of storm-report availability, population-related reporting differences, and the limitations of observational case studies.
+The workflow combines meteorological observations, environmental datasets, and statistical methods to improve understanding of factors associated with storm-related vegetation damage and reporting variability.
 
-## Author
+### Author
+*Kiara Roberson*
+*M.S. Atmospheric Sciences*
+*University of Illinois Urbana-Champaign*
 
-Kiara Roberson  
-ATMS 596 Capstone Project  
-University of Illinois Urbana-Champaign
-
-## License
-
-This repository is intended for academic and educational use. Add a license file if you want to specify permissions for reuse, modification, or redistribution.
+## Repository Purpose
+This repository contains analysis workflows, figures, and supporting materials developed for ATMS 596 Capstone Research.
